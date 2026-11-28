@@ -64,7 +64,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="sticky top-14 z-20 -mx-3 border-y border-clay-200 bg-clay-50 px-3 py-3 md:top-16 md:-mx-6 md:px-6">
+      <div className="sticky top-16 z-20 -mx-3 border-y border-clay-200 bg-clay-50 px-3 py-3 md:top-[100px] md:-mx-6 md:px-6">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           {categories.length > 1 && (
             <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 md:mx-0 md:px-0" role="group" aria-label="Filtrer par catégorie">

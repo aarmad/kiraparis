@@ -1,20 +1,15 @@
-const items = [
-  "Drop Athletics — disponible maintenant",
-  "Hoodies 400 GSM brodés",
-  "Jean terre craquelée — édition limitée",
-  "14 jours pour changer d'avis",
-];
+const message = "Drop Athletics : deux ensembles et un maillot, disponibles maintenant — livraison offerte dès 70 €";
 
-/** Bandeau défilant gris sous le header. */
+/** Bande grise défilante sous le header (accueil). */
 export function PromoStrip() {
-  const row = [...items, ...items];
+  const row = Array.from({ length: 4 }, () => message);
   return (
-    <div className="group/p overflow-hidden bg-clay-100 py-2.5" aria-label={items.join(" · ")}>
-      <div className="flex w-max animate-marquee group-hover/p:[animation-play-state:paused]" aria-hidden>
+    <div className="group/p overflow-hidden bg-clay-100" aria-label={message}>
+      <div className="flex h-10 w-max animate-marquee items-center group-hover/p:[animation-play-state:paused] md:h-[52px]" aria-hidden>
         {[0, 1].map((k) => (
           <div key={k} className="flex">
             {row.map((t, i) => (
-              <span key={`${k}-${i}`} className="px-7 text-[12px] font-semibold uppercase tracking-[0.04em]">
+              <span key={`${k}-${i}`} className="px-10 text-[12px] uppercase tracking-[0.06em] text-ink md:px-11 md:text-[15px]">
                 {t}
               </span>
             ))}

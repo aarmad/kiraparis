@@ -78,7 +78,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
 
       <div className="md:grid md:grid-cols-2 md:items-start">
         <ProductGallery product={product} />
-        <div className="px-4 pb-10 pt-5 md:sticky md:top-[64px] md:px-3 md:pb-12 md:pt-6 lg:px-4 xl:pr-6">
+        <div className="px-4 pb-10 pt-5 md:sticky md:top-[100px] md:px-3 md:pb-12 md:pt-6 lg:px-4 xl:pr-6">
           <ProductInfo product={product} siblings={siblings} pairing={pairing} dropLabel={collection.kicker} />
         </div>
       </div>
