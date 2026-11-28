@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductInfo } from "@/components/product/product-info";
 import { ProductCard } from "@/components/product/product-card";
-import { Reassurance } from "@/components/sections/reassurance";
+import Image from "next/image";
 
 export function generateStaticParams() {
   return getProducts().map((p) => ({ handle: p.handle }));
@@ -37,6 +37,11 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const siblings = getColorSiblings(product);
   const related = getRelated(product, 4);
   const pairing = related.find((p) => p.category !== product.category) ?? related[0];
+  // Grande photo du bloc éditorial : une photo portée du produit, sinon le visuel de sa collection.
+  const lifestyle = product.images.find((i) => i.kind === "lifestyle");
+  const editorial = lifestyle
+    ? { src: lifestyle.src, alt: lifestyle.alt, zoom: lifestyle.zoom }
+    : { src: collection.image.src, alt: collection.image.alt, zoom: undefined };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -71,35 +76,51 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([jsonLd, breadcrumb]) }} />
 
-      <div className="md:grid md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start">
+      <div className="md:grid md:grid-cols-2 md:items-start">
         <ProductGallery product={product} />
-        <div className="px-4 pb-10 pt-5 md:sticky md:top-[72px] md:px-10 md:pb-12 md:pt-8 lg:pl-10 lg:pr-14">
-          <ProductInfo product={product} siblings={siblings} pairing={pairing} />
+        <div className="px-4 pb-10 pt-5 md:sticky md:top-[64px] md:px-3 md:pb-12 md:pt-6 lg:px-4 xl:pr-6">
+          <ProductInfo product={product} siblings={siblings} pairing={pairing} dropLabel={collection.kicker} />
         </div>
       </div>
 
-      <section aria-labelledby="look" className="pt-12 md:pt-16">
-        <h2 id="look" className="mb-5 text-center font-display text-[16px] md:mb-6 md:text-[18px]">
+      <section aria-labelledby="look" className="pt-10 md:pt-12">
+        <h2 id="look" className="mb-4 text-center font-display text-[16px] md:mb-5 md:text-[18px]">
           Ça pourrait te plaire
         </h2>
         <ul className="grid grid-cols-2 gap-x-[3px] gap-y-6 md:grid-cols-4">
           {related.map((p) => (
             <li key={p.handle}>
-              <ProductCard product={p} sizes="(min-width: 768px) 25vw, 50vw" className="[&>h3]:px-3 [&>p]:px-3 [&>ul]:px-3" />
+              <ProductCard product={p} sizes="(min-width: 768px) 25vw, 50vw" className="[&>h3]:px-2.5 [&>p]:px-2.5 [&>ul]:px-2.5 [&_h3]:font-normal" />
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="avis" className="mx-auto mt-14 max-w-[1600px] border-t border-clay-200 px-4 py-12 md:px-6">
-        <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-10">
-          <h2 id="avis" className="font-display text-[16px] md:text-[18px]">Avis clients</h2>
-          <p className="text-[14px] text-ink-soft">
-            Aucun avis publié pour cette pièce pour l&apos;instant. Seuls des avis d&apos;acheteurs réels (Judge.me) s&apos;afficheront ici.
+      {/* Bloc éditorial : texte de marque + grande photo portée */}
+      <section aria-labelledby="marque" className="mt-10 grid md:grid-cols-2 md:items-center">
+        <div className="order-2 px-4 py-10 text-[13px] leading-relaxed md:order-1 md:px-6 md:py-0 lg:pr-16">
+          <h2 id="marque" className="font-bold">
+            Bienvenue chez KIRA Paris, marque streetwear née de Kirané et portée à Paris.
+          </h2>
+          <p className="mt-3">
+            KIRA vient de Kirané, un village du Mali. La culture soninké est riche, élégante, intemporelle — et trop peu représentée :
+            KIRA Paris la fait vivre dans le présent, dans la rue, sur toi.
+          </p>
+          <p className="mt-3">
+            Des pièces épaisses, brodées, pensées pour durer. Pour ceux qui savent d&apos;où ils viennent — et où ils vont.
           </p>
         </div>
+        <div className="relative order-1 aspect-[3/4] overflow-hidden md:order-2">
+          <Image
+            src={editorial.src}
+            alt={editorial.alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+            style={{ objectPosition: "50% 30%", ...(editorial.zoom ? { scale: String(editorial.zoom) } : {}) }}
+          />
+        </div>
       </section>
-      <Reassurance />
     </>
   );
 }

@@ -24,15 +24,17 @@ export function MobileMenu({
   return (
     <AnimatePresence>
       {open && (
+        <motion.div key="menu-root" className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <button type="button" aria-label="Fermer le menu" onClick={onClose} className="absolute inset-0 hidden bg-ink/40 md:block" />
         <motion.div
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
-          className="fixed inset-0 z-50 flex flex-col bg-clay-50 text-ink md:hidden"
-          initial={{ clipPath: "inset(0 0 100% 0)" }}
-          animate={{ clipPath: "inset(0 0 0% 0)" }}
-          exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.55, ease: [0.32, 0.72, 0, 1] }}
+          className="absolute inset-y-0 left-0 flex w-full flex-col bg-clay-50 text-ink md:max-w-[420px]"
+          initial={{ x: "-100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "-100%" }}
+          transition={{ duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
         >
           <div className="relative flex h-16 items-center justify-between border-b border-clay-200 px-4">
             <button type="button" onClick={onClose} className="-ml-2 grid size-10 place-items-center" aria-label="Fermer le menu">
@@ -92,6 +94,7 @@ export function MobileMenu({
             <Emblem className="size-6 text-terracotta" />
             <p className="text-[12px] font-bold uppercase tracking-[0.04em]">{site.tagline}</p>
           </div>
+        </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

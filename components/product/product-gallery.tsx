@@ -59,14 +59,11 @@ export function ProductGallery({ product }: { product: Product }) {
         {product.images.map((img, i) => (
           <li
             key={img.src}
-            className={cn(
-              product.images.length % 2 === 1 && i === product.images.length - 1 && "col-span-2",
-            )}
           >
             <button
               type="button"
               onClick={() => setZoom(i)}
-              className={cn("group/g relative block w-full cursor-zoom-in", product.images.length % 2 === 1 && i === product.images.length - 1 ? "aspect-[3/2]" : "aspect-[3/4]")}
+              className="group/g relative block aspect-[3/4] w-full cursor-zoom-in"
               aria-label={`Agrandir : ${img.alt}`}
             >
               <ProductMedia
