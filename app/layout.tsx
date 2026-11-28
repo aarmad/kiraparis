@@ -6,6 +6,7 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { PromoPopup } from "@/components/marketing/promo-popup";
 import { indexingAllowed, site } from "@/lib/site";
 
 /** Typographie unique « Vestiaire » : Schibsted Grotesk (titres en capitales, texte, interface). */
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="contenu">{children}</main>
           <Footer />
           <CartDrawer />
+          <PromoPopup />
         </CartProvider>
       </body>
     </html>
